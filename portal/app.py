@@ -112,6 +112,7 @@ def logout():
     return redirect(url_for("login"))
 
 @app.route("/healthz")
+@app.route("/health")  # Cloud Run's Google Frontend answers /healthz itself on *.run.app, so probes use /health
 def healthz():
     return {"status": "ok", "host": HOST, "target": TARGET}
 
